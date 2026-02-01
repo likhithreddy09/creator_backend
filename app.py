@@ -2,6 +2,8 @@ from flask import Flask, jsonify
 from flask_cors import CORS
 from config import Config
 from routes.instagram import instagram_bp
+from routes.wishlist import wishlist_bp
+from routes.brand import brand_bp
 from jobs.sync_instagram import init_sync_job
 
 def create_app():
@@ -21,6 +23,8 @@ def create_app():
     
     # Register blueprints
     app.register_blueprint(instagram_bp)
+    app.register_blueprint(wishlist_bp)
+    app.register_blueprint(brand_bp)
     
     # Initialize background sync job
     sync_job = init_sync_job(app)
@@ -49,6 +53,16 @@ def create_app():
                 'creators': '/api/instagram/creators',
                 'sync': '/api/instagram/sync/<instagram_user_id>',
                 'disconnect': '/api/instagram/disconnect/<instagram_user_id>',
+                'wishlist_add': '/api/wishlist/add',
+                'wishlist_all': '/api/wishlist/all',
+                'wishlist_get': '/api/wishlist/<email>',
+                'wishlist_update': '/api/wishlist/<email>',
+                'wishlist_delete': '/api/wishlist/<email>',
+                'brand_add': '/api/brand/add',
+                'brand_all': '/api/brand/all',
+                'brand_get': '/api/brand/<email>',
+                'brand_update': '/api/brand/<email>',
+                'brand_delete': '/api/brand/<email>',
                 'health': '/health'
             }
         })
